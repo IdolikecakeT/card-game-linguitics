@@ -29,8 +29,6 @@ func get_all_cards(directory_path: String) -> Array:
 			if file_name.ends_with(".tres"):
 				scene_files.append(directory_path + file_name)
 
-		if file_name.ends_with(".tscn"):
-			scene_files.append(directory_path + file_name)
 
 		file_name = dir.get_next()
 
@@ -55,3 +53,4 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+

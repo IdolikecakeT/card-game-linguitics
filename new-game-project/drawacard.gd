@@ -23,17 +23,18 @@ func drawcard(player:int,amount):
 		
 		if source.is_empty():
 			print("no cards remaining!")
-			break
-		take_cards(source,gameinfo.players[player].hand,1)
+			break 
+		
+		var randomcardindex = randi_range(0, source.size() - 1)
+		take_cards(source,gameinfo.players[player].hand,1,randomcardindex)
 	get_node("/root/Game/hand").update_hand(player)
 
-func take_cards(takefrom:Array,taketo:Array,quantity:int):
+func take_cards(takefrom:Array,taketo:Array,quantity:int,index:int):
 	for times in quantity:
 		if takefrom.is_empty():
 			print("error empty")
 			return
 
-		var index = randi_range(0, takefrom.size() - 1)
 		var chosencard = takefrom[index]
 
 		# Remove it from the deck
