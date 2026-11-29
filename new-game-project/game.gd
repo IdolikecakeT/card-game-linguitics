@@ -25,11 +25,14 @@ func get_all_cards(directory_path: String) -> Array:
 
 	var file_name = dir.get_next()
 
-		while file_name != "":
-			if file_name.ends_with(".tres"):
-				scene_files.append(directory_path + file_name)
-
-
+	while file_name != "":
+		if file_name.ends_with(".tres"):
+			var resource_path = directory_path + file_name
+			var resource = load(resource_path)
+			if resource is card_data:
+				scene_files.append(resource)
+			else:
+				push_warning("Ignoring non-card resource: " + resource_path)
 		file_name = dir.get_next()
 
 	dir.list_dir_end()
@@ -42,15 +45,12 @@ func _ready() -> void:
 		players.append(Playerdata.new())
 
 	for player in range(len(players)):
-		for cards in get_all_scenes ("res://cards/"):
-			players[player].deck.append(cards)
+		for cards in get_all_cards("res://cards/"):
 			players[player].deck.append(cards)
 			
 	$drawacard.startout(players)
-	pass # Replace with function body.
-	playerdeck =get_all_cards ("res://cards/")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-
+ 

@@ -1,21 +1,24 @@
 extends Control
 @export var data : card_data
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	apply_data()
+
+func apply_data() -> void:
 	if data == null:
-		print("datanull")
+		push_warning("Card UI has no card_data")
 		return
 	$Name.text = data.card_name
 	$Description.text = data.card_description
-	$archetype.text=data.card_archetype
+	$archetype.text = data.card_archetype
+	$TextureRect.texture = data.image
+	$TextureRect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	$TextureRect.size = Vector2(120, 160)
+	$Name.position = Vector2(10, 10)
+	$Description.position = Vector2(10, 125)
+	$archetype.position = Vector2(10, 145)
 
-func _on_card_pressed():
-	# Handle the card press event here
-	print("Card pressed: ", data.card_name)
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func set_data(card: card_data) -> void:
+	data = card
+	if is_node_ready():
+		apply_data()

@@ -17,7 +17,8 @@ func update_hand(player_index:int):
 		card.queue_free()
 
 	# Create a visual card for each card in the player's hand
-	for card_path in gameinfo.players[player_index].hand:
-		var card_scene = load(card_path)
+	var card_scene = load("res://card.tscn")
+	for card_data_resource in gameinfo.players[player_index].hand:
 		var card = card_scene.instantiate()
+		card.set_data(card_data_resource)
 		$handui.add_child(card)

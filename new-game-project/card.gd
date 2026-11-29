@@ -7,5 +7,3 @@ class_name card_data
 @export var image : Texture2D
 @export var card_archetype : String
 
-
-#can I do the effects here? If so that would be really really really cool
