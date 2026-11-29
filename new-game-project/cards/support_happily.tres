@@ -9,4 +9,4 @@ card_name = "Happily"
 card_description = "Adds a cheerful detail."
 card_type = "Support"
 image = ExtResource("2_image")
-card_archetype = "Support"
+card_archetype = "Adverb"

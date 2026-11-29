@@ -9,4 +9,4 @@ card_name = "Sorry"
 card_description = "Expresses an apology."
 card_type = "Specialist"
 image = ExtResource("2_image")
-card_archetype = "Specialist"
+card_archetype = "Interjection"

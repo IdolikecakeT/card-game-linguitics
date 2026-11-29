@@ -7,6 +7,7 @@
 script = ExtResource("1_card")
 card_name = "Go"
 card_description = "Move forward."
-card_type = "Verb"
+card_type = "Primary"
 image = ExtResource("2_image")
-card_archetype = "Verb"
+card_archetype = "Verb
+"

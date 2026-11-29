@@ -7,6 +7,6 @@
 script = ExtResource("1_card")
 card_name = "Chair"
 card_description = "A sturdy noun."
-card_type = "Noun"
+card_type = "Primary"
 image = ExtResource("2_image")
 card_archetype = "Noun"

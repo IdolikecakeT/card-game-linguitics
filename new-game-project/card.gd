@@ -6,4 +6,3 @@ class_name card_data
 @export var card_type : String
 @export var image : Texture2D
 @export var card_archetype : String
-
