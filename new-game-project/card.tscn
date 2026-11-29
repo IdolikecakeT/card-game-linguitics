@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://belvm77225t2m"]
 
 [ext_resource type="Script" uid="uid://1lne1s1c0aje" path="res://cardui.gd" id="1_kikvd"]
+[ext_resource type="FontFile" uid="uid://qxpvmo6y5rcg" path="res://augiepixel.ttf" id="2_rjlel"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_u4p2i"]
+font = ExtResource("2_rjlel")
+font_size = 12
 
 [node name="Card" type="Control" unique_id=1309859044]
+custom_minimum_size = Vector2(120, 160)
 layout_mode = 3
 anchors_preset = 0
-custom_minimum_size = Vector2(120, 160)
 script = ExtResource("1_kikvd")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2014239879]
@@ -22,6 +27,7 @@ offset_bottom = 23.0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_u4p2i")
 
 [node name="archetype" type="Label" parent="." unique_id=737982285]
 layout_mode = 0
