@@ -1,5 +1,5 @@
 extends Control
-@export var data : card_data
+var data : card_data
 
 func _ready() -> void:
 	apply_data()
@@ -30,3 +30,6 @@ func check_playeable()-> bool:
 	#will check player's turn, anarchy state, card type compatibility, other special conditions
 	
 
+
+func _on_card_pressed() -> void:
+	pass # Replace with function body.

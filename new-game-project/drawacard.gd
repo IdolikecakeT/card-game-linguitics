@@ -27,7 +27,7 @@ func drawcard(player:int,amount):
 		
 		var randomcardindex = randi_range(0, source.size() - 1)
 		take_cards(source,gameinfo.players[player].hand,1,randomcardindex)
-	get_node("/root/Game/hand").update_hand(player)
+
 
 func take_cards(takefrom:Array,taketo:Array,quantity:int,index:int):
 	for times in quantity:
@@ -41,6 +41,7 @@ func take_cards(takefrom:Array,taketo:Array,quantity:int,index:int):
 		takefrom.remove_at(index)
 		# Add the card to the handn 
 		taketo.append(chosencard)
+		get_node("/root/Game/hand").update_hand(gameinfo.current_player)
 
 func startout(players : Array):
 	for index in range(len(gameinfo.players)):
