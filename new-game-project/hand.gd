@@ -7,7 +7,7 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 
@@ -37,12 +37,8 @@ func play_card(playerindex:int,cardindex:int,cardinfo:card_data):
 	gameinfo.saidpile.append(card_to_play)
 	
 	# Apply the card's effects
-	apply_card_effects(playerindex,cardinfo)
+	cardinfo.apply_card_effects(playerindex,cardinfo)
 
 	# Update the hand UI
 	update_hand(playerindex)
 
-func apply_card_effects(cardplayerindex:int,cardinfo:card_data):
-	#has nothing for now
-	# preferably, the effects will be stored in the card_data resource and applied here, but for now, we will just print the card's name and description
-	print("Card played: %s by player %d" % [cardinfo.card_name, cardplayerindex])

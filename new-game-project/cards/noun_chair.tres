@@ -10,3 +10,4 @@ card_description = "A sturdy noun."
 card_type = "Primary"
 image = ExtResource("2_image")
 card_archetype = "Noun"
+
