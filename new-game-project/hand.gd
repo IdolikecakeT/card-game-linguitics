@@ -41,4 +41,9 @@ func play_card(playerindex:int,cardindex:int,cardinfo:card_data):
 
 	# Update the hand UI
 	update_hand(playerindex)
+	
 
+
+
+func _on_child_entered_tree(node: Node) -> void:
+	pass # Replace with function body.

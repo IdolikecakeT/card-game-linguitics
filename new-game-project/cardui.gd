@@ -1,6 +1,8 @@
 extends Control
 var data : card_data
 
+signal card_play_attempt
+
 func _ready() -> void:
 	apply_data()
 
@@ -28,8 +30,7 @@ func check_playeable()-> bool:
 	return true
 	#will check if the card can be played based on the game state and return true or false
 	#will check player's turn, anarchy state, card type compatibility, other special conditions
-	
 
 
-func _on_card_pressed() -> void:
-	pass # Replace with function body.
+func _on_cardbutton_pressed() -> void:
+	emit_signal(card_play_attempt)
