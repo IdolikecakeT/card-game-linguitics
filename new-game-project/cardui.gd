@@ -26,8 +26,8 @@ func set_data(card: card_data) -> void:
 		apply_data()
 
 func check_playeable()-> bool:
-	pass
 	return true
+	print('checking if playable')
 	#will check if the card can be played based on the game state and return true or false
 	#will check player's turn, anarchy state, card type compatibility, other special conditions
 

@@ -39,4 +39,4 @@ layout_mode = 0
 offset_right = 81.0
 offset_bottom = 76.0
 
-[connection signal="pressed" from="Button" to="." method="_on_card_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_cardbutton_pressed"]
