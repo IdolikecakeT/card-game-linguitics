@@ -1,5 +1,6 @@
 extends Node2D
 @onready var gameinfo = get_parent()
+@onready var playerhand = $'/root/Game/hand'
 # button + other mechanics (coming soon) can only be interacted w/ if it is their turn or anarchy state
 
 func _ready() -> void:
@@ -26,22 +27,9 @@ func drawcard(player:int,amount):
 			break 
 		
 		var randomcardindex = randi_range(0, source.size() - 1)
-		take_cards(source,gameinfo.players[player].hand,1,randomcardindex)
+		playerhand.move_card(source,gameinfo.players[player].hand,randomcardindex)
 
 
-func take_cards(takefrom:Array,taketo:Array,quantity:int,index:int):
-	for times in quantity:
-		if takefrom.is_empty():
-			print("error empty")
-			return
-
-		var chosencard = takefrom[index]
-
-		# Remove it from the deck
-		takefrom.remove_at(index)
-		# Add the card to the handn 
-		taketo.append(chosencard)
-		get_node("/root/Game/hand").update_hand(gameinfo.current_player)
 
 func startout(players : Array):
 	for index in range(len(gameinfo.players)):

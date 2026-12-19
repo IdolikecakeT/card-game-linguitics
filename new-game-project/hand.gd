@@ -2,6 +2,7 @@
 extends Control
 @onready var gameinfo = get_parent()
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -9,6 +10,19 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+
+func move_card(takefrom:Array,taketo:Array,index:int):
+	if takefrom.is_empty():
+		print("error empty")
+		return
+
+	var chosencard = takefrom[index]
+
+	# Remove it from the deck
+	takefrom.remove_at(index)
+	# Add the card to the handn 
+	taketo.append(chosencard)
+	get_node("/root/Game/hand").update_hand(gameinfo.current_player)
 
 
 func update_hand(player_index:int):
@@ -29,19 +43,8 @@ func play_card(playerindex:int,cardindex:int,cardinfo:card_data):
 		print("Card cannot be played!")
 		return
 
-	# Remove the card from the player's hand
-	var card_to_play = gameinfo.players[playerindex].hand[cardindex]
-	gameinfo.players[playerindex].hand.remove_at(cardindex)
-
-	# Add the card to the said pile
-	gameinfo.saidpile.append(card_to_play)
-	
-	# Apply the card's effects
-	cardinfo.apply_card_effects(playerindex,cardinfo)
-
-	# Update the hand UI
-	update_hand(playerindex)
-	
+	# moves the card from the players hand to the said pile and then updates the ui
+	move_card(gameinfo.players[playerindex].hand,gameinfo.saidpile,cardindex)
 
 
 
