@@ -33,4 +33,8 @@ func check_playeable()-> bool:
 
 
 func _on_cardbutton_pressed() -> void:
-	emit_signal(card_play_attempt)
+	if check_playeable() == true:
+		card_play_attempt.emit(data)
+	else:
+		print('not playable')
+		# other visual thing here later
